@@ -55,7 +55,7 @@
         },
         {
           "type": "item",
-          "name": "minecraft:fire_charge",
+          "name": "minecraft:fireball",
           "weight": 40
         },
         {
@@ -169,7 +169,7 @@
         },
         {
           "type": "item",
-          "name": "minecraft:glistering_melon_slice",
+          "name": "minecraft:speckled_melon",
           "functions": [
             {
               "function": "set_count",
@@ -183,7 +183,7 @@
         },
         {
           "type": "item",
-          "name": "minecraft:golden_horse_armor",
+          "name": "minecraft:horsearmorgold",
           "weight": 5
         },
         {
@@ -231,7 +231,7 @@
         },
         {
           "type": "item",
-          "name": "minecraft:enchanted_golden_apple",
+          "name": "minecraft:appleEnchanted",
           "weight": 1
         },
         {
