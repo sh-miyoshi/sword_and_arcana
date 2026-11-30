@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.0",
+  "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
       "identifier": "my:fire_ball",
@@ -16,6 +16,7 @@
         "has_gravity": false
       },
       "minecraft:projectile": {
+        "isolated_physics": true,
         "gravity": 0.0,
         "inertia": 1.0,
         "multiple_targets": false,
