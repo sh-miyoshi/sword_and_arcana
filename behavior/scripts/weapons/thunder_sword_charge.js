@@ -1,18 +1,7 @@
-import {
-  EntityDamageCause,
-  EquipmentSlot,
-  world,
-  system
-} from '@minecraft/server'
-
-import { useMana } from '../player/mana.js'
+import { EntityDamageCause, system } from '@minecraft/server'
 import { applyChargeDamage } from '../combat/damage.js'
-import { setActionChargeCount } from '../action_bar.js'
-import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
-import { applyChargeSpeedBuff } from '../effects/charge_circle.js'
+import { registerSwordCharge } from './sword_charge.js'
 
-const THUNDER_SWORD_ID = 'my:thunder_sword'
-const CHARGED_MANA_COST = 2
 const CHARGED_ATTACK_DAMAGE = 8
 const HIT_RANGE = 12
 const HIT_HALF_WIDTH = 0.75
@@ -21,86 +10,10 @@ const HIT_MAX_HEIGHT = 2.5
 const BOLT_SEGMENTS = 24
 const PARTICLE_SPACING = 0.14
 const FLASH_DELAYS = [3, 6]
-const charges = new Map()
 
-system.beforeEvents.startup.subscribe(event => {
-  event.itemComponentRegistry.registerCustomComponent(
-    'my:thunder_sword_charge',
-    {
-      onCompleteUse (event) {
-        finishCharge(event.source)
-      }
-    }
-  )
-})
+registerSwordCharge({ itemId: 'my:thunder_sword', manaCost: 2, attack: thunderChargeAttack })
 
-function cancelCharge (player) {
-  if (charges.delete(player.id)) setActionChargeCount(0, player)
-}
-
-function isChargeValid (player, charge) {
-  const held = player
-    .getComponent('minecraft:equippable')
-    ?.getEquipment(EquipmentSlot.Mainhand)
-  return (
-    held?.typeId === THUNDER_SWORD_ID &&
-    player.selectedSlotIndex === charge.slot &&
-    player.dimension.id === charge.dimensionId &&
-    player.getComponent('minecraft:health')?.currentValue > 0
-  )
-}
-
-world.afterEvents.itemStartUse.subscribe(event => {
-  if (event.itemStack?.typeId !== THUNDER_SWORD_ID) return
-  const player = event.source
-  charges.set(player.id, {
-    startTick: system.currentTick,
-    requiredTicks: getAttackChargeRequiredTicks(player),
-    slot: player.selectedSlotIndex,
-    dimensionId: player.dimension.id
-  })
-  setActionChargeCount(0, player)
-})
-
-world.afterEvents.itemReleaseUse.subscribe(event => {
-  if (event.itemStack?.typeId === THUNDER_SWORD_ID) finishCharge(event.source)
-})
-
-world.afterEvents.itemStopUse.subscribe(event => {
-  if (event.itemStack?.typeId !== THUNDER_SWORD_ID) return
-  const player = event.source
-  const charge = charges.get(player.id)
-  // 同じtickのReleaseUse/CompleteUseを先に処理し、新しいチャージも消さない。
-  system.run(() => {
-    if (charge && player.isValid && charges.get(player.id) === charge)
-      cancelCharge(player)
-  })
-})
-
-world.afterEvents.playerLeave.subscribe(event => charges.delete(event.playerId))
-world.afterEvents.playerDimensionChange.subscribe(event =>
-  cancelCharge(event.player)
-)
-world.afterEvents.entityDie.subscribe(event => {
-  if (event.deadEntity.typeId === 'minecraft:player')
-    cancelCharge(event.deadEntity)
-})
-
-function finishCharge (player) {
-  const charge = charges.get(player.id)
-  if (!charge) return
-  cancelCharge(player)
-  if (
-    !isChargeValid(player, charge) ||
-    system.currentTick - charge.startTick <
-      applyChargeSpeedBuff(player, charge.requiredTicks)
-  )
-    return
-  if (!useMana(player, CHARGED_MANA_COST)) {
-    player.sendMessage('MPが足りません。')
-    return
-  }
-
+function thunderChargeAttack (player) {
   const dimension = player.dimension
   const origin = { ...player.location }
   // 真上・真下を見ている場合も、水平の向きはプレイヤーのyawから決める。
@@ -229,20 +142,3 @@ function showThunderLine (dimension, origin, forward, right) {
     console.warn(`[thunder_sword] 雷の演出失敗: ${error}`)
   }
 }
-
-system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    const charge = charges.get(player.id)
-    if (!charge) continue
-    if (!isChargeValid(player, charge)) {
-      cancelCharge(player)
-      continue
-    }
-    const requiredTicks = applyChargeSpeedBuff(player, charge.requiredTicks)
-    const ratio = Math.min(
-      (system.currentTick - charge.startTick) / requiredTicks,
-      1
-    )
-    setActionChargeCount(Math.floor(ratio * 10), player)
-  }
-}, 2)

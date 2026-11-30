@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "my:black_sword_recipe" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "minecraft:iron_sword" }],
+    "pattern": ["O", "O", "S"],
+    "key": {
+      "O": { "item": "minecraft:obsidian" },
+      "S": { "item": "minecraft:iron_sword" }
+    },
+    "result": { "item": "my:black_sword", "count": 1 }
+  }
+}

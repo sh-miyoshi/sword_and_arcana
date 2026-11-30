@@ -49,14 +49,14 @@ export function getChargeRequiredTicks (player) {
   return 40
 }
 
-export function getAttackChargeRequiredTicks (player) {
+export function getAttackChargeRequiredTicks (player, baseTicks = 40) {
   const skillLevel = getAttackSkill(player)
 
-  if (skillLevel >= 10) return 20
-  if (skillLevel >= 5) return 30
-  if (skillLevel >= 1) return 35
+  if (skillLevel >= 10) return baseTicks * 0.5
+  if (skillLevel >= 5) return baseTicks * 0.75
+  if (skillLevel >= 1) return baseTicks * 0.875
 
-  return 40
+  return baseTicks
 }
 
 export function getSkillPoints (player) {

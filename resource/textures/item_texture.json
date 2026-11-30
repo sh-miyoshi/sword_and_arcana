@@ -19,6 +19,9 @@
     "my:thunder_sword": {
       "textures": "textures/items/thunder_sword"
     },
+    "my:black_sword": {
+      "textures": "textures/items/black_sword"
+    },
     "my:skill_book": {
       "textures": "textures/items/skill_book"
     },
