@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "my:healing_rod",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "癒しのロッド" },
+      "minecraft:icon": "my:healing_rod",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:use_modifiers": {
+        "use_duration": 9999,
+        "movement_modifier": 0.5
+      },
+      "my:healing_rod_charge": {}
+    }
+  }
+}

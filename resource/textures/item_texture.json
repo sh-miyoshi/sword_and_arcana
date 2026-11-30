@@ -7,6 +7,9 @@
     "my:black_rod": {
       "textures": "textures/items/black_rod"
     },
+    "my:healing_rod": {
+      "textures": "textures/items/healing_rod"
+    },
     "my:fire_rod": {
       "textures": "textures/items/fire_rod"
     },

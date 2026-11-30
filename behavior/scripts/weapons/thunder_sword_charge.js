@@ -1,6 +1,7 @@
 import { EntityDamageCause, system } from '@minecraft/server'
 import { applyChargeDamage } from '../combat/damage.js'
-import { registerSwordCharge } from './sword_charge.js'
+import { registerItemCharge } from './item_charge.js'
+import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
 
 const CHARGED_ATTACK_DAMAGE = 8
 const HIT_RANGE = 12
@@ -11,7 +12,12 @@ const BOLT_SEGMENTS = 24
 const PARTICLE_SPACING = 0.14
 const FLASH_DELAYS = [3, 6]
 
-registerSwordCharge({ itemId: 'my:thunder_sword', manaCost: 2, attack: thunderChargeAttack })
+registerItemCharge({
+  itemId: 'my:thunder_sword',
+  manaCost: 2,
+  getRequiredTicks: getAttackChargeRequiredTicks,
+  release: thunderChargeAttack
+})
 
 function thunderChargeAttack (player) {
   const dimension = player.dimension

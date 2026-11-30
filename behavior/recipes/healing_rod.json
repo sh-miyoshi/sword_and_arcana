@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "my:healing_rod_recipe" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "my:rod" }],
+    "pattern": ["A", "R"],
+    "key": {
+      "A": { "item": "minecraft:golden_apple" },
+      "R": { "item": "my:rod" }
+    },
+    "result": { "item": "my:healing_rod", "count": 1 }
+  }
+}

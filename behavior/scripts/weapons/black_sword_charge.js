@@ -7,7 +7,8 @@ import {
   world
 } from '@minecraft/server'
 import { applyChargeDamage } from '../combat/damage.js'
-import { registerSwordCharge } from './sword_charge.js'
+import { registerItemCharge } from './item_charge.js'
+import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
 
 const DEFAULT_FAN = { radius: 3, halfAngle: Math.PI / 3 }
 const HIT_HEIGHT = 2
@@ -70,11 +71,11 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   playerFans.delete(playerId)
 })
 
-registerSwordCharge({
+registerItemCharge({
   itemId: 'my:black_sword',
   manaCost: 2,
-  baseChargeTicks: TicksPerSecond,
-  attack (player) {
+  getRequiredTicks: player => getAttackChargeRequiredTicks(player, TicksPerSecond),
+  release (player) {
     const { radius, halfAngle } = playerFans.get(player.id) ?? DEFAULT_FAN
     const yaw = (player.getRotation().y * Math.PI) / 180
     const sinYaw = Math.sin(yaw)

@@ -1,10 +1,9 @@
 import { EquipmentSlot, world, system } from '@minecraft/server'
 import { useMana } from '../player/mana.js'
 import { setActionChargeCount } from '../action_bar.js'
-import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
 import { applyChargeSpeedBuff } from '../effects/charge_circle.js'
 
-export function registerSwordCharge ({ itemId, manaCost, baseChargeTicks, attack }) {
+export function registerItemCharge ({ itemId, manaCost, getRequiredTicks, release }) {
   const charges = new Map()
 
   system.beforeEvents.startup.subscribe(event => {
@@ -39,7 +38,7 @@ export function registerSwordCharge ({ itemId, manaCost, baseChargeTicks, attack
     const player = event.source
     charges.set(player.id, {
       startTick: system.currentTick,
-      requiredTicks: getAttackChargeRequiredTicks(player, baseChargeTicks),
+      requiredTicks: getRequiredTicks(player),
       slot: player.selectedSlotIndex,
       dimensionId: player.dimension.id
     })
@@ -85,7 +84,7 @@ export function registerSwordCharge ({ itemId, manaCost, baseChargeTicks, attack
       return
     }
 
-    attack(player)
+    release(player)
   }
 
   system.runInterval(() => {
