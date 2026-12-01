@@ -84,6 +84,14 @@ registerItemCharge({
     const origin = player.location
     const eye = player.getHeadLocation()
     showSculkSoulSlash(player)
+    try {
+      player.dimension.playSound('my.black_sword', origin, {
+        volume: 0.6,
+        pitch: 1
+      })
+    } catch (error) {
+      console.warn(`[black_sword] 発動音の再生失敗: ${error}`)
+    }
     if (debugPlayers.has(player.id))
       showAttackRange(player, origin, yaw, radius, halfAngle)
     const targets = player.dimension.getEntities({

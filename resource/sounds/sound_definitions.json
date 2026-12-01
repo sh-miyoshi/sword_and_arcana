@@ -18,6 +18,12 @@
       "sounds": [
         "sounds/heal"
       ]
+    },
+    "my.black_sword": {
+      "category": "player",
+      "sounds": [
+        "sounds/black_sword"
+      ]
     }
   }
 }
