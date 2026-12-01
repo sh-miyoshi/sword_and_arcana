@@ -37,26 +37,39 @@ export function getMagicSkill (player) {
   return getNumber(player, MAGIC_SKILL_PROPERTY, 0)
 }
 
-export function getChargeRequiredTicks (player) {
+export function getChargeRequiredTicks (player, itemId) {
   const skillLevel = getMagicSkill(player)
+  let ticks = 40
 
-  if (skillLevel >= 10) return 10
-  if (skillLevel >= 7) return 17
-  if (skillLevel >= 5) return 20
-  if (skillLevel >= 3) return 25
-  if (skillLevel >= 1) return 30
+  if (skillLevel >= 10) ticks = 10
+  else if (skillLevel >= 7) ticks = 17
+  else if (skillLevel >= 5) ticks = 20
+  else if (skillLevel >= 3) ticks = 25
+  else if (skillLevel >= 1) ticks = 30
 
-  return 40
+  switch (itemId) {
+    case 'my:black_rod':
+    case 'my:healing_rod':
+      return ticks * 2
+    default:
+      return ticks
+  }
 }
 
-export function getAttackChargeRequiredTicks (player, baseTicks = 40) {
+export function getAttackChargeRequiredTicks (player, itemId) {
   const skillLevel = getAttackSkill(player)
+  let ticks = 40
 
-  if (skillLevel >= 10) return baseTicks * 0.5
-  if (skillLevel >= 5) return baseTicks * 0.75
-  if (skillLevel >= 1) return baseTicks * 0.875
+  if (skillLevel >= 10) ticks = 20
+  else if (skillLevel >= 5) ticks = 30
+  else if (skillLevel >= 1) ticks = 35
 
-  return baseTicks
+  switch (itemId) {
+    case 'my:black_sword':
+      return ticks * 0.5
+    default:
+      return ticks
+  }
 }
 
 export function getSkillPoints (player) {

@@ -3,6 +3,7 @@ import { applyChargeDamage } from '../combat/damage.js'
 import { registerItemCharge } from './item_charge.js'
 import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
 
+const THUNDER_SWORD_ID = 'my:thunder_sword'
 const CHARGED_ATTACK_DAMAGE = 8
 const HIT_RANGE = 12
 const HIT_HALF_WIDTH = 0.75
@@ -13,9 +14,9 @@ const PARTICLE_SPACING = 0.14
 const FLASH_DELAYS = [3, 6]
 
 registerItemCharge({
-  itemId: 'my:thunder_sword',
+  itemId: THUNDER_SWORD_ID,
   manaCost: 2,
-  getRequiredTicks: getAttackChargeRequiredTicks,
+  getRequiredTicks: player => getAttackChargeRequiredTicks(player, THUNDER_SWORD_ID),
   release: thunderChargeAttack
 })
 

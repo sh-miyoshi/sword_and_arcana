@@ -64,7 +64,7 @@ function finishCharge (player) {
   const chargedTicks = system.currentTick - startTick
   const chargeRequiredTicks = applyChargeSpeedBuff(
     player,
-    getAttackChargeRequiredTicks(player)
+    getAttackChargeRequiredTicks(player, ICE_SWORD_ID)
   )
 
   if (chargedTicks < chargeRequiredTicks) {
@@ -101,7 +101,7 @@ system.runInterval(() => {
     const chargedTicks = system.currentTick - startTick
     const chargeRequiredTicks = applyChargeSpeedBuff(
       player,
-      getAttackChargeRequiredTicks(player)
+      getAttackChargeRequiredTicks(player, ICE_SWORD_ID)
     )
     const ratio = Math.min(chargedTicks / chargeRequiredTicks, 1)
     const filled = Math.floor(ratio * 10)

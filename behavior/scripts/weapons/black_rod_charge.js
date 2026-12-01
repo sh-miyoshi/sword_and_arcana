@@ -10,7 +10,6 @@ const BLACK_ROD_ID = 'my:black_rod'
 const MAX_TARGET_DISTANCE = 32
 const MIN_RADIUS = 0.5
 const MAX_RADIUS = 4
-const CHARGE_TIME_MULTIPLIER = 2 // 通常80tick。魔法スキルで短縮。
 const MANA_COST = 5
 const DAMAGE = 40
 const DESTROY_DEPTH = 3
@@ -133,7 +132,7 @@ world.afterEvents.itemStartUse.subscribe(event => {
       dimension: player.dimension,
       slot: player.selectedSlotIndex,
       startTick: system.currentTick,
-      requiredTicks: getChargeRequiredTicks(player) * CHARGE_TIME_MULTIPLIER
+      requiredTicks: getChargeRequiredTicks(player, BLACK_ROD_ID)
     }
     charges.set(player.id, charge)
     // 半径1の立体モデルを一つだけ生成し、中心を固定したまま拡大する。

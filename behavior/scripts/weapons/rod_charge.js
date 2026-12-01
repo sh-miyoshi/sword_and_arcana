@@ -50,7 +50,7 @@ world.afterEvents.itemReleaseUse.subscribe(event => {
   const chargedTicks = system.currentTick - startTick
   const chargeRequiredTicks = applyChargeSpeedBuff(
     player,
-    getChargeRequiredTicks(player)
+    getChargeRequiredTicks(player, ROD_ID)
   )
 
   // -------------------------
@@ -100,7 +100,7 @@ system.runInterval(() => {
     const chargedTicks = system.currentTick - startTick
     const chargeRequiredTicks = applyChargeSpeedBuff(
       player,
-      getChargeRequiredTicks(player)
+      getChargeRequiredTicks(player, ROD_ID)
     )
     const ratio = Math.min(chargedTicks / chargeRequiredTicks, 1)
     const filled = Math.floor(ratio * 10)

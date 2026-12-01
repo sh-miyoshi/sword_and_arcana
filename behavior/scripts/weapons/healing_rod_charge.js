@@ -3,10 +3,11 @@ import { getChargeRequiredTicks } from '../skills/skill_data.js'
 import { registerItemCharge } from './item_charge.js'
 
 const DEFAULT_HEALING = { radius: 5, amount: 6 }
+const HEALING_ROD_ID = 'my:healing_rod'
 const healingSettings = new Map()
 
 system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {
-  if (id !== 'my:healing_rod' || !(sourceEntity instanceof Player)) return
+  if (id !== HEALING_ROD_ID || !(sourceEntity instanceof Player)) return
 
   const args = message.trim().split(/\s+/)
   if (args.length === 1 && args[0] === 'reset') {
@@ -29,9 +30,9 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => healingSettings.delete(playerId))
 
 registerItemCharge({
-  itemId: 'my:healing_rod',
+  itemId: HEALING_ROD_ID,
   manaCost: 3,
-  getRequiredTicks: getChargeRequiredTicks,
+  getRequiredTicks: player => getChargeRequiredTicks(player, HEALING_ROD_ID),
   release (player) {
     const { radius, amount } = healingSettings.get(player.id) ?? DEFAULT_HEALING
     const dimension = player.dimension

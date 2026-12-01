@@ -10,6 +10,7 @@ import { applyChargeDamage } from '../combat/damage.js'
 import { registerItemCharge } from './item_charge.js'
 import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
 
+const BLACK_SWORD_ID = 'my:black_sword'
 const DEFAULT_FAN = { radius: 3, halfAngle: Math.PI / 3 }
 const HIT_HEIGHT = 2
 const CHARGED_ATTACK_DAMAGE = 8
@@ -72,9 +73,9 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => {
 })
 
 registerItemCharge({
-  itemId: 'my:black_sword',
+  itemId: BLACK_SWORD_ID,
   manaCost: 2,
-  getRequiredTicks: player => getAttackChargeRequiredTicks(player, TicksPerSecond),
+  getRequiredTicks: player => getAttackChargeRequiredTicks(player, BLACK_SWORD_ID),
   release (player) {
     const { radius, halfAngle } = playerFans.get(player.id) ?? DEFAULT_FAN
     const yaw = (player.getRotation().y * Math.PI) / 180
