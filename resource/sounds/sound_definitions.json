@@ -12,6 +12,12 @@
       "sounds": [
         "sounds/fire"
       ]
+    },
+    "my.heal": {
+      "category": "player",
+      "sounds": [
+        "sounds/heal"
+      ]
     }
   }
 }

@@ -2,32 +2,47 @@ import { Player, system, world } from '@minecraft/server'
 import { getChargeRequiredTicks } from '../skills/skill_data.js'
 import { registerItemCharge } from './item_charge.js'
 
-const DEFAULT_HEALING = { radius: 5, amount: 6 }
+const DEFAULT_HEALING = { radius: 8, amount: 6 }
 const HEALING_ROD_ID = 'my:healing_rod'
 const healingSettings = new Map()
 
-system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {
-  if (id !== HEALING_ROD_ID || !(sourceEntity instanceof Player)) return
+system.afterEvents.scriptEventReceive.subscribe(
+  ({ id, message, sourceEntity }) => {
+    if (id !== HEALING_ROD_ID || !(sourceEntity instanceof Player)) return
 
-  const args = message.trim().split(/\s+/)
-  if (args.length === 1 && args[0] === 'reset') {
-    healingSettings.delete(sourceEntity.id)
-    sourceEntity.sendMessage(`癒しのロッド：半径 ${DEFAULT_HEALING.radius} ブロック、回復量 ${DEFAULT_HEALING.amount} HP に戻しました。`)
-    return
+    const args = message.trim().split(/\s+/)
+    if (args.length === 1 && args[0] === 'reset') {
+      healingSettings.delete(sourceEntity.id)
+      sourceEntity.sendMessage(
+        `癒しのロッド：半径 ${DEFAULT_HEALING.radius} ブロック、回復量 ${DEFAULT_HEALING.amount} HP に戻しました。`
+      )
+      return
+    }
+
+    const [radius, amount] = args.map(Number)
+    if (
+      args.length !== 2 ||
+      !(radius >= 0.5 && radius <= 32) ||
+      !Number.isInteger(amount) ||
+      amount < 1 ||
+      amount > 100
+    ) {
+      sourceEntity.sendMessage(
+        '使い方：/scriptevent my:healing_rod <半径 0.5～32> <回復量 1～100 HP> または reset'
+      )
+      return
+    }
+
+    healingSettings.set(sourceEntity.id, { radius, amount })
+    sourceEntity.sendMessage(
+      `癒しのロッド：半径 ${radius} ブロック、回復量 ${amount} HP`
+    )
   }
+)
 
-  const [radius, amount] = args.map(Number)
-  if (args.length !== 2 || !(radius >= 0.5 && radius <= 32) ||
-      !Number.isInteger(amount) || amount < 1 || amount > 100) {
-    sourceEntity.sendMessage('使い方：/scriptevent my:healing_rod <半径 0.5～32> <回復量 1～100 HP> または reset')
-    return
-  }
-
-  healingSettings.set(sourceEntity.id, { radius, amount })
-  sourceEntity.sendMessage(`癒しのロッド：半径 ${radius} ブロック、回復量 ${amount} HP`)
-})
-
-world.afterEvents.playerLeave.subscribe(({ playerId }) => healingSettings.delete(playerId))
+world.afterEvents.playerLeave.subscribe(({ playerId }) =>
+  healingSettings.delete(playerId)
+)
 
 registerItemCharge({
   itemId: HEALING_ROD_ID,
@@ -37,26 +52,43 @@ registerItemCharge({
     const { radius, amount } = healingSettings.get(player.id) ?? DEFAULT_HEALING
     const dimension = player.dimension
     const origin = player.location
-    const targets = dimension.getPlayers({ location: origin, maxDistance: radius })
+    const targets = dimension.getPlayers({
+      location: origin,
+      maxDistance: radius
+    })
     for (const target of targets) {
       if (!target.isValid) continue
       const health = target.getComponent('minecraft:health')
-      if (!health || health.currentValue <= 0 || health.currentValue >= health.effectiveMax) continue
-      if (health.setCurrentValue(Math.min(health.currentValue + amount, health.effectiveMax))) {
+      if (
+        !health ||
+        health.currentValue <= 0 ||
+        health.currentValue >= health.effectiveMax
+      )
+        continue
+      if (
+        health.setCurrentValue(
+          Math.min(health.currentValue + amount, health.effectiveMax)
+        )
+      ) {
         const head = target.getHeadLocation()
-        spawnHealingParticle(dimension, 'minecraft:heart_particle', { ...head, y: head.y + 0.35 })
+        spawnHealingParticle(dimension, 'minecraft:heart_particle', {
+          ...head,
+          y: head.y + 0.35
+        })
       }
     }
 
     const points = Math.min(64, Math.max(12, Math.ceil(2 * Math.PI * radius)))
     for (let point = 0; point < points; point++) {
-      const angle = 2 * Math.PI * point / points
+      const angle = (2 * Math.PI * point) / points
       spawnHealingParticle(dimension, 'minecraft:villager_happy', {
         x: origin.x + radius * Math.cos(angle),
         y: origin.y + 0.35,
         z: origin.z + radius * Math.sin(angle)
       })
     }
+
+    dimension.playSound('my.heal', origin, { volume: 0.8, pitch: 1 })
   }
 })
 
