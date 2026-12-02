@@ -1,4 +1,5 @@
 import { system, Player } from '@minecraft/server'
+import { translate } from './localization.js'
 import { resetSkills } from './skills/skill_data.js'
 import { applyHealthSkill } from './player/health.js'
 
@@ -18,5 +19,5 @@ system.afterEvents.scriptEventReceive.subscribe(event => {
   // 体力スキルの効果も解除
   applyHealthSkill(player)
 
-  player.sendMessage('§aスキルを初期化しました。')
+  player.sendMessage(translate('skill.reset'))
 })

@@ -1,8 +1,9 @@
 import {
   CustomForm,
-  ObservableString,
+  ObservableUIRawMessage,
   ObservableBoolean
 } from '@minecraft/server-ui'
+import { translate } from '../localization.js'
 
 import {
   getHealthSkill,
@@ -25,22 +26,24 @@ export function showSkillPanel (player) {
   // 表示用Observable
   // -------------------------
 
-  const pointsText = new ObservableString(
-    `§eスキルポイント: ${getSkillPoints(player)}`
+  const pointsText = new ObservableUIRawMessage(
+    translate('skill.points', getSkillPoints(player))
   )
 
-  const experienceText = new ObservableString(`経験値 Lv ${player.level}`)
-
-  const healthText = new ObservableString(
-    `❤ 体力  Lv ${getHealthSkill(player)} / ${MAX_SKILL_LEVEL}`
+  const experienceText = new ObservableUIRawMessage(
+    translate('skill.experience', player.level)
   )
 
-  const attackText = new ObservableString(
-    `⚔ 攻撃力  Lv ${getAttackSkill(player)} / ${MAX_SKILL_LEVEL}`
+  const healthText = new ObservableUIRawMessage(
+    translate('skill.health', getHealthSkill(player), MAX_SKILL_LEVEL)
   )
 
-  const magicText = new ObservableString(
-    `✦ 魔力  Lv ${getMagicSkill(player)} / ${MAX_SKILL_LEVEL}`
+  const attackText = new ObservableUIRawMessage(
+    translate('skill.attack', getAttackSkill(player), MAX_SKILL_LEVEL)
+  )
+
+  const magicText = new ObservableUIRawMessage(
+    translate('skill.magic', getMagicSkill(player), MAX_SKILL_LEVEL)
   )
 
   // -------------------------
@@ -64,11 +67,11 @@ export function showSkillPanel (player) {
     const attackLevel = getAttackSkill(player)
     const magicLevel = getMagicSkill(player)
 
-    pointsText.setData(`§eスキルポイント: ${points}`)
-    experienceText.setData(`経験値 Lv ${player.level}`)
-    healthText.setData(`❤ 体力  Lv ${healthLevel} / ${MAX_SKILL_LEVEL}`)
-    attackText.setData(`⚔ 攻撃力  Lv ${attackLevel} / ${MAX_SKILL_LEVEL}`)
-    magicText.setData(`✦ 魔力  Lv ${magicLevel} / ${MAX_SKILL_LEVEL}`)
+    pointsText.setData(translate('skill.points', points))
+    experienceText.setData(translate('skill.experience', player.level))
+    healthText.setData(translate('skill.health', healthLevel, MAX_SKILL_LEVEL))
+    attackText.setData(translate('skill.attack', attackLevel, MAX_SKILL_LEVEL))
+    magicText.setData(translate('skill.magic', magicLevel, MAX_SKILL_LEVEL))
 
     healthButtonDisabled.setData(!canUpgradeHealth(player))
     attackButtonDisabled.setData(!canUpgradeAttack(player))
@@ -80,12 +83,12 @@ export function showSkillPanel (player) {
   // UI
   // -------------------------
 
-  const form = new CustomForm(player, '§lスキル')
+  const form = new CustomForm(player, translate('skill.title'))
     .header(pointsText)
     .spacer()
     .label(experienceText)
     .button(
-      `経験値Lv${SKILL_POINT_LEVEL_COST} → スキルポイント+1`,
+      translate('skill.exchange', SKILL_POINT_LEVEL_COST),
       () => {
         if (!exchangeExperienceForSkillPoint(player)) {
           return
@@ -95,14 +98,14 @@ export function showSkillPanel (player) {
       },
       {
         disabled: exchangeButtonDisabled,
-        tooltip: `経験値レベルを${SKILL_POINT_LEVEL_COST}消費します`
+        tooltip: translate('skill.exchange.tooltip', SKILL_POINT_LEVEL_COST)
       }
     )
     .divider()
 
     .label(healthText)
     .button(
-      '＋ 体力を強化',
+      translate('skill.health.upgrade'),
       () => {
         if (!upgradeHealthSkill(player)) {
           return
@@ -116,7 +119,7 @@ export function showSkillPanel (player) {
       },
       {
         disabled: healthButtonDisabled,
-        tooltip: '体力を少し上げます。'
+        tooltip: translate('skill.health.tooltip')
       }
     )
     .spacer()
@@ -124,7 +127,7 @@ export function showSkillPanel (player) {
 
     .label(attackText)
     .button(
-      '＋ 攻撃力を強化',
+      translate('skill.attack.upgrade'),
       () => {
         if (!upgradeAttackSkill(player)) {
           return
@@ -134,8 +137,7 @@ export function showSkillPanel (player) {
       },
       {
         disabled: attackButtonDisabled,
-        tooltip:
-          '攻撃力を少し上げます。一定以上のレベルでソードのチャージ速度が上昇します。'
+        tooltip: translate('skill.attack.tooltip')
       }
     )
     .spacer()
@@ -143,7 +145,7 @@ export function showSkillPanel (player) {
 
     .label(magicText)
     .button(
-      '＋ 魔力を強化',
+      translate('skill.magic.upgrade'),
       () => {
         if (!upgradeMagicSkill(player)) {
           return
@@ -154,8 +156,7 @@ export function showSkillPanel (player) {
       },
       {
         disabled: magicButtonDisabled,
-        tooltip:
-          '最大MPを1増やします。一定以上のレベルでロッドのチャージ速度が上昇します。'
+        tooltip: translate('skill.magic.tooltip')
       }
     )
     .spacer()

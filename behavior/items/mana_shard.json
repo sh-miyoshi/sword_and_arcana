@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "魔力の欠片"
+        "value": "item.my:mana_shard.name"
       },
       "minecraft:icon": {
         "textures": {

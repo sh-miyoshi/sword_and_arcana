@@ -4,6 +4,7 @@ import {
   world,
   system
 } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 import { useMana } from '../player/mana.js'
 import { applyChargeDamage } from '../combat/damage.js'
@@ -71,7 +72,7 @@ function finishCharge (player) {
   }
 
   if (!useMana(player, CHARGED_MANA_COST)) {
-    player.sendMessage('MPが足りません。')
+    player.sendMessage(translate('mana.insufficient'))
     return
   }
 
@@ -190,7 +191,7 @@ function spawnFireSlash (player, forward) {
   showFireSlashHitbox(player, forward)
 
   if (DEBUG_HITBOX) {
-    player.sendMessage(`炎斬撃の命中数: ${targets.length}`)
+    player.sendMessage(translate('fire_sword.hits', targets.length))
   }
 }
 

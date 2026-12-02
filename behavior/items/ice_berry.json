@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "氷力の実"
+        "value": "item.my:ice_berry.name"
       },
       "minecraft:icon": {
         "textures": {

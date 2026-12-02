@@ -1,4 +1,5 @@
 import { system, world, ItemStack } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 import { getMaxMana, setMana } from '../player/mana.js'
 
@@ -10,7 +11,7 @@ system.beforeEvents.startup.subscribe(event => {
 
       system.run(() => {
         setMana(player, getMaxMana(player))
-        player.sendMessage('§bMPが最大まで回復しました。')
+        player.sendMessage(translate('mana.restored'))
       })
     }
   })

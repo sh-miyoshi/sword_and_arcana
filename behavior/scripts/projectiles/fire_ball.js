@@ -1,4 +1,5 @@
 import { Player, system, world } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 const FIRE_BALL_ID = 'my:fire_ball'
 const SPEED = 1.5
@@ -11,12 +12,12 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) 
   if (id !== 'my:fire_ball_trace' || !(sourceEntity instanceof Player)) return
   const mode = message.trim()
   if (mode !== 'on' && mode !== 'off') {
-    sourceEntity.sendMessage('使い方：/scriptevent my:fire_ball_trace on または off')
+    sourceEntity.sendMessage(translate('fire_ball.usage'))
     return
   }
   if (mode === 'on') tracingPlayers.add(sourceEntity.id)
   else tracingPlayers.delete(sourceEntity.id)
-  sourceEntity.sendMessage(`火球の軌道記録：${mode === 'on' ? 'オン' : 'オフ'}`)
+  sourceEntity.sendMessage(translate(mode === 'on' ? 'fire_ball.on' : 'fire_ball.off'))
 })
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => tracingPlayers.delete(playerId))

@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "木のロッド"
+        "value": "item.my:rod.name"
       },
       "minecraft:icon": "my:rod",
       "minecraft:max_stack_size": 1,

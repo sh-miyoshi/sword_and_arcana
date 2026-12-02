@@ -4,6 +4,7 @@ import {
   world,
   system
 } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 import { freezeEntity, FREEZE_DURATION_TICKS } from '../effects/freeze.js'
 
@@ -72,7 +73,7 @@ function finishCharge (player) {
   }
 
   if (!useMana(player, CHARGED_MANA_COST)) {
-    player.sendMessage('MPが足りません。')
+    player.sendMessage(translate('mana.insufficient'))
     return
   }
 
@@ -196,7 +197,7 @@ function spawnIceSlash (player, forward) {
 
   showIceSlashHitbox(player, forward)
   if (DEBUG_HITBOX) {
-    player.sendMessage(`氷斬撃の命中数: ${targets.length}`)
+    player.sendMessage(translate('ice_sword.hits', targets.length))
   }
 }
 

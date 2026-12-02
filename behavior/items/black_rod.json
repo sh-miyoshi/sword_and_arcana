@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "黒魔術の杖"
+        "value": "item.my:black_rod.name"
       },
       "minecraft:icon": "my:black_rod",
       "minecraft:max_stack_size": 1,

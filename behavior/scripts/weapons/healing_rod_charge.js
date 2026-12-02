@@ -1,4 +1,5 @@
 import { Player, system, world } from '@minecraft/server'
+import { translate } from '../localization.js'
 import { getChargeRequiredTicks } from '../skills/skill_data.js'
 import { registerItemCharge } from './item_charge.js'
 
@@ -14,7 +15,7 @@ system.afterEvents.scriptEventReceive.subscribe(
     if (args.length === 1 && args[0] === 'reset') {
       healingSettings.delete(sourceEntity.id)
       sourceEntity.sendMessage(
-        `癒しのロッド：半径 ${DEFAULT_HEALING.radius} ブロック、回復量 ${DEFAULT_HEALING.amount} HP に戻しました。`
+        translate('healing_rod.reset', DEFAULT_HEALING.radius, DEFAULT_HEALING.amount)
       )
       return
     }
@@ -28,14 +29,14 @@ system.afterEvents.scriptEventReceive.subscribe(
       amount > 100
     ) {
       sourceEntity.sendMessage(
-        '使い方：/scriptevent my:healing_rod <半径 0.5～32> <回復量 1～100 HP> または reset'
+        translate('healing_rod.usage')
       )
       return
     }
 
     healingSettings.set(sourceEntity.id, { radius, amount })
     sourceEntity.sendMessage(
-      `癒しのロッド：半径 ${radius} ブロック、回復量 ${amount} HP`
+      translate('healing_rod.settings', radius, amount)
     )
   }
 )

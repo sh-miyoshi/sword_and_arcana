@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "炎力の実"
+        "value": "item.my:fire_berry.name"
       },
       "minecraft:icon": {
         "textures": {

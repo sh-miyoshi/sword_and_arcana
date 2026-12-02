@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "ファイアソード"
+        "value": "item.my:fire_sword.name"
       },
       "minecraft:icon": "my:fire_sword",
       "minecraft:max_stack_size": 1,

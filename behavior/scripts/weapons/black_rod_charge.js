@@ -1,4 +1,5 @@
 import { EntityDamageCause, EquipmentSlot, world, system } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 import { setActionChargeCount } from '../action_bar.js'
 import { applyChargeDamage } from '../combat/damage.js'
@@ -61,7 +62,7 @@ function reportVisualFailure (player, charge, error) {
   charge.visualFailed = true
   removeSphere(charge)
   console.warn(`[black_rod] 球の表示失敗（攻撃は継続）: ${error}`)
-  player.sendMessage(`黒魔術の球を表示できません: ${error}`)
+  player.sendMessage(translate('black_rod.visual_error', error))
 }
 
 function updateSphere (player, charge, radius) {
@@ -122,7 +123,7 @@ world.afterEvents.itemStartUse.subscribe(event => {
   const player = event.source
   if (charges.has(player.id)) return
   if (getMana(player) < MANA_COST) {
-    player.sendMessage('MPが足りません。黒魔術の杖にはMPが5必要です。')
+    player.sendMessage(translate('black_rod.insufficient', MANA_COST))
     return
   }
   try {
@@ -247,7 +248,7 @@ system.runInterval(() => {
         setActionChargeCount(0, player)
         if (!useMana(player, MANA_COST)) {
           removeSphere(charge)
-          player.sendMessage('MPが足りません。')
+          player.sendMessage(translate('mana.insufficient'))
           continue
         }
         // 最大サイズを短く表示してから消す。再生成や円形パーティクルは不要。

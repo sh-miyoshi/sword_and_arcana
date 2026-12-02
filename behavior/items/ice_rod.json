@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "アイスロッド"
+        "value": "item.my:ice_rod.name"
       },
       "minecraft:icon": "my:ice_rod",
       "minecraft:max_stack_size": 1,

@@ -1,4 +1,5 @@
 import { EquipmentSlot, world, system } from '@minecraft/server'
+import { translate } from '../localization.js'
 
 import { shootFireBall } from '../projectiles/fire_ball.js'
 import { useMana } from '../player/mana.js'
@@ -48,7 +49,7 @@ world.afterEvents.itemReleaseUse.subscribe(event => {
   }
 
   if (!useMana(player, CHARGED_MANA_COST)) {
-    player.sendMessage('MPが足りません。')
+    player.sendMessage(translate('mana.insufficient'))
     return
   }
 

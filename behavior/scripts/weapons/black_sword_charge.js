@@ -6,6 +6,7 @@ import {
   TicksPerSecond,
   world
 } from '@minecraft/server'
+import { translate } from '../localization.js'
 import { applyChargeDamage } from '../combat/damage.js'
 import { registerItemCharge } from './item_charge.js'
 import { getAttackChargeRequiredTicks } from '../skills/skill_data.js'
@@ -33,7 +34,7 @@ system.afterEvents.scriptEventReceive.subscribe(
         extra !== undefined
       ) {
         sourceEntity.sendMessage(
-          '使い方：/scriptevent my:black_sword_debug size <半径 0.5～12> <開き角 10～180>'
+          translate('black_sword.size_usage')
         )
         return
       }
@@ -42,27 +43,31 @@ system.afterEvents.scriptEventReceive.subscribe(
         halfAngle: (angle * Math.PI) / 360
       })
       sourceEntity.sendMessage(
-        `ブラックソードの攻撃範囲：半径 ${radius} ブロック、開き角 ${angle}°`
+        translate('black_sword.size', radius, angle)
       )
       return
     }
     if (mode === 'reset') {
       playerFans.delete(sourceEntity.id)
       sourceEntity.sendMessage(
-        'ブラックソードの攻撃範囲を半径5ブロック、開き角120°に戻しました。'
+        translate(
+          'black_sword.reset',
+          DEFAULT_FAN.radius,
+          Math.round(DEFAULT_FAN.halfAngle * 360 / Math.PI)
+        )
       )
       return
     }
     if (mode !== 'on' && mode !== 'off') {
       sourceEntity.sendMessage(
-        '使い方：/scriptevent my:black_sword_debug <on | off | size 半径 開き角 | reset>'
+        translate('black_sword.usage')
       )
       return
     }
     if (mode === 'on') debugPlayers.add(sourceEntity.id)
     else debugPlayers.delete(sourceEntity.id)
     sourceEntity.sendMessage(
-      `ブラックソードの攻撃範囲表示：${mode === 'on' ? 'オン' : 'オフ'}`
+      translate(mode === 'on' ? 'black_sword.on' : 'black_sword.off')
     )
   }
 )

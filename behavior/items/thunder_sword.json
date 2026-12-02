@@ -6,7 +6,7 @@
       "menu_category": { "category": "equipment" }
     },
     "components": {
-      "minecraft:display_name": { "value": "サンダーソード" },
+      "minecraft:display_name": { "value": "item.my:thunder_sword.name" },
       "minecraft:icon": "my:thunder_sword",
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,

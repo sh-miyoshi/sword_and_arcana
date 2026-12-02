@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "スキルブック"
+        "value": "item.my:skill_book.name"
       },
       "minecraft:icon": {
         "textures": {

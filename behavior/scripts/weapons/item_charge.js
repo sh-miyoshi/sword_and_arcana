@@ -1,4 +1,5 @@
 import { EquipmentSlot, world, system } from '@minecraft/server'
+import { translate } from '../localization.js'
 import { useMana } from '../player/mana.js'
 import { setActionChargeCount } from '../action_bar.js'
 import { applyChargeSpeedBuff } from '../effects/charge_circle.js'
@@ -80,7 +81,7 @@ export function registerItemCharge ({ itemId, manaCost, getRequiredTicks, releas
     )
       return
     if (!useMana(player, manaCost)) {
-      player.sendMessage('MPが足りません。')
+      player.sendMessage(translate('mana.insufficient'))
       return
     }
 

@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "アイスソード"
+        "value": "item.my:ice_sword.name"
       },
       "minecraft:icon": "my:ice_sword",
       "minecraft:max_stack_size": 1,

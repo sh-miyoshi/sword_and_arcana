@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "魔力の瓶"
+        "value": "item.my:mana_bottle.name"
       },
       "minecraft:icon": {
         "textures": {

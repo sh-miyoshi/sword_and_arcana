@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "description": "剣と魔法で、新たな冒険へ。\n武器やスキルを駆使して戦い、己を強化しながら世界を探索しよう。",
-    "name": "sword_and_arcana",
+    "description": "pack.description",
+    "name": "pack.name",
     "uuid": "1a426cbd-78bb-4f5a-8cc0-3a938ab522c4",
     "version": "1.2.1",
     "min_engine_version": [
